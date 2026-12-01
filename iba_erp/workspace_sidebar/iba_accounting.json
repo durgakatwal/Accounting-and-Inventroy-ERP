@@ -67,6 +67,18 @@
   {
    "child": 1,
    "collapsible": 1,
+   "icon": "banknote",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Bank",
+   "link_to": "Bank",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
    "icon": "landmark",
    "indent": 0,
    "keep_closed": 0,
@@ -372,7 +384,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-09-13 11:03:45.258166",
+ "modified": "2026-11-03 15:31:07.289372",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "IBA Accounting",

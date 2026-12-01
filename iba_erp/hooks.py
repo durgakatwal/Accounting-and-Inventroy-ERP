@@ -270,3 +270,16 @@ fixtures = [
     {"dt": "Dashboard Chart", "filters": [["name", "in", ["IBA Payments Made Trend", "IBA Stock Value Movement", "IBA Conversion Status", "IBA Visitor Trend", "IBA Student Enrollment Trend", "IBA Payments Received Trend", "IBA Purchase Trend", "IBA Sales Trend"]]]},
     {"dt": "Dashboard", "filters": [["name", "in", ["IBA Executive Dashboard", "IBA CRM Dashboard"]]]},
 ]
+
+
+app_include_js = ["/assets/iba_erp/js/sidebar_persist7.js", "/assets/iba_erp/js/iba_company_switch.js", "/assets/iba_erp/js/iba_low_stock.js"]
+
+
+boot_session = "iba_erp.boot.boot_session"
+
+doc_events = {
+    "Stock Ledger Entry": {"after_insert": "iba_erp.low_stock.on_sle"},
+    "IBA Salary Payment": {"before_submit": "iba_erp.payroll.before_submit", "on_submit": "iba_erp.payroll.on_submit", "on_cancel": "iba_erp.payroll.on_cancel"}
+}
+
+page_js = {"point-of-sale": "public/js/iba_pos_batch.js"}

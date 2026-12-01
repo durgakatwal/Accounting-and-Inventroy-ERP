@@ -1,0 +1,56 @@
+(function () {
+	const KEY = "iba_last_sidebar";
+
+	function patch() {
+		const sb = frappe.app && frappe.app.sidebar;
+		if (!sb) return false;
+		if (sb.__persist_patched) return true;
+		sb.__persist_patched = true;
+		sb.__initial = true;
+		let timer_started = false;
+
+		// save only after the initial page load phase
+		const orig_setup = sb.setup;
+		sb.setup = function (title) {
+			if (title && !this.__initial && !this.__restoring) {
+				try { sessionStorage.setItem(KEY, title); } catch (e) {}
+			}
+			return orig_setup.apply(this, arguments);
+		};
+
+		const orig_set = sb.set_workspace_sidebar;
+		sb.set_workspace_sidebar = function (router) {
+			if (!timer_started) {
+				timer_started = true;
+				setTimeout(() => { sb.__initial = false; }, 1500);
+			}
+			try {
+				if (this.__initial) {
+					const saved = sessionStorage.getItem(KEY);
+					const route = frappe.get_route();
+					const entity = route.length >= 2 ? route[route.length - 1] : route[0];
+					if (
+						saved &&
+						frappe.boot.workspace_sidebar_item[saved.toLowerCase()] &&
+						this.get_workspace_sidebars(entity).includes(saved)
+					) {
+						if (this.sidebar_title !== saved) {
+							this.__restoring = true;
+							this.setup(saved);
+							this.__restoring = false;
+						}
+						this.set_active_workspace_item();
+						return;
+					}
+				}
+			} catch (e) {
+				this.__restoring = false;
+				console.log(e);
+			}
+			return orig_set.apply(this, arguments);
+		};
+		return true;
+	}
+
+	const t = setInterval(() => { if (patch()) clearInterval(t); }, 50);
+})();

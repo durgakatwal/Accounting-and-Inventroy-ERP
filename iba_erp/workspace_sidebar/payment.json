@@ -8,18 +8,6 @@
   {
    "child": 0,
    "collapsible": 1,
-   "icon": "list",
-   "indent": 0,
-   "keep_closed": 0,
-   "label": "Payment",
-   "link_to": "Payment Entry",
-   "link_type": "DocType",
-   "show_arrow": 0,
-   "type": "Link"
-  },
-  {
-   "child": 0,
-   "collapsible": 1,
    "icon": "expenses",
    "indent": 0,
    "keep_closed": 0,
@@ -28,9 +16,21 @@
    "link_type": "DocType",
    "show_arrow": 0,
    "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "list",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Payment",
+   "link_to": "Payment Entry",
+   "link_type": "DocType",
+   "show_arrow": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-09-10 11:29:21.333511",
+ "modified": "2026-11-23 11:20:07.700020",
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Payment",
